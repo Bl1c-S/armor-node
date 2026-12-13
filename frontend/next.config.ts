@@ -10,7 +10,6 @@ const nextConfig: NextConfig = {
   async rewrites() {
     const apiUrl =
       process.env.API_URL ||
-      process.env.NEXT_PUBLIC_API_URL ||
       "http://api:8080";
     return [
       {

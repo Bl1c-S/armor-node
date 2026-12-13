@@ -52,7 +52,7 @@ export function extractUserFromToken(token: string, defaultId?: string): AuthUse
 
   const email =
     (payload.unique_name as string) ||
-    (payload["http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name"] as string) ||
+    (payload["http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"] as string) || (payload["http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name"] as string) ||
     (payload.name as string) ||
     "";
 

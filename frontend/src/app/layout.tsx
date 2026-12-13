@@ -4,7 +4,7 @@ import { THEME_COOKIE_NAME } from "@/types/theme";
 import { LG_COOKIE } from "@/types/i18n";
 import { resolveThemeClass } from "@/utils/theme";
 import { resolveServerLanguage } from "@/utils/i18n";
-import { UserProvider } from "@/context";
+import { AuthProvider } from "@/context";
 import "./globals.css";
 
 export default async function RootLayout({
@@ -35,7 +35,7 @@ export default async function RootLayout({
         <title>ArmorNode</title>
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
-        <UserProvider>{children}</UserProvider>
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );

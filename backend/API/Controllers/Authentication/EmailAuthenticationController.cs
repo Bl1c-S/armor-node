@@ -8,7 +8,7 @@ using Serilog;
 namespace API.Controllers.Authentication;
 
 [ApiController]
-[Route("auth/email")]
+[Route("auth")]
 public class EmailAuthenticationController(EmailAuthService authService, TokenService tokenService) : ControllerBase
 {
     [HttpPost("login")]

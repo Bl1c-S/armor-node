@@ -40,7 +40,7 @@ export interface JwtPayload {
   [key: string]: unknown;
 }
 
-export interface UserContextType {
+export interface AuthContextType {
   user: AuthUser | null;
   accessToken: string | null;
   refreshToken: string | null;
@@ -48,6 +48,11 @@ export interface UserContextType {
   isLoading: boolean;
   login: (credentials: LoginCredentials) => Promise<{ success: boolean; error?: string }>;
   register: (credentials: RegisterCredentials) => Promise<{ success: boolean; error?: string }>;
+  loginWithGoogle: (codeOrToken: string, redirectUri?: string) => Promise<{ success: boolean; error?: string }>;
+  initiateGoogleAuth: (redirectUri?: string, state?: string) => void;
   logout: () => void;
   refreshSession: () => Promise<boolean>;
 }
+
+export type UserContextType = AuthContextType;
+

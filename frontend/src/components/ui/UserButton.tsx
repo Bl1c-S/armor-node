@@ -1,42 +1,47 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import { useUser } from "@/context";
+import { useAuth } from "@/context";
 import { useOnClickOutside } from "@/hooks";
 import { useRouter } from "next/navigation";
 import { HEADER_BUTTON_STYLES } from "@/constants";
 import { IconUser, IconLogIn, IconLogOut, IconChevronDown } from "./Icons";
+import { HeaderButton } from "@/components/buttons/HeaderButton";
+
+/**
+ * User button component that orchestrates user state (skeleton, sign in, or account menu)
+ * and controls authentication modal visibility.
+ */
+export function UserButton({ className = "" }: { className?: string }) {
+  const { user, isAuthenticated, isLoading, logout } = useAuth();
+  const router = useRouter();
+
+  return (
+    <div className={className}>
+      {isLoading ? (
+        <AuthSkeleton />
+      ) : isAuthenticated && user ? (
+        <UserAccountMenu email={user.email} onLogout={logout} />
+      ) : (
+        <HeaderButton
+          title="Sign In"
+          icon={<IconLogIn />}
+          onClick={() => router.push("/login")}
+        />
+      )}
+    </div>
+  );
+}
 
 /**
  * Placeholder skeleton shown while checking autologin state
  */
-export function AuthSkeleton({ className = "" }: { className?: string }) {
+export function AuthSkeleton() {
   return (
     <div
-      className={`h-7 w-20 rounded bg-muted/40 animate-pulse border border-card-border ${className}`}
+      className={`h-7 w-20 rounded bg-muted/40 animate-pulse border border-card-border`}
       aria-hidden="true"
     />
-  );
-}
-
-interface SignInButtonProps {
-  onClick: () => void;
-  className?: string;
-}
-
-/**
- * Trigger button to open the authentication modal
- */
-export function SignInButton({ onClick, className = "" }: SignInButtonProps) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`${HEADER_BUTTON_STYLES} ${className}`.trim()}
-    >
-      <IconLogIn className="w-3.5 h-3.5" />
-      <span>Sign In</span>
-    </button>
   );
 }
 
@@ -49,21 +54,14 @@ interface UserAccountMenuProps {
 /**
  * Dropdown menu for authenticated users
  */
-export function UserAccountMenu({
-  email,
-  onLogout,
-  className = "",
-}: UserAccountMenuProps) {
+export function UserAccountMenu({ email, onLogout }: UserAccountMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useOnClickOutside(menuRef, () => setIsOpen(false), isOpen);
 
   return (
-    <div
-      ref={menuRef}
-      className={`relative inline-block text-left ${className}`.trim()}
-    >
+    <div ref={menuRef} className={`relative inline-block text-left`.trim()}>
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
@@ -73,9 +71,7 @@ export function UserAccountMenu({
         className={HEADER_BUTTON_STYLES}
       >
         <IconUser className="w-3.5 h-3.5 text-current" />
-        <span className="max-w-[120px] truncate hidden sm:inline">
-          {email}
-        </span>
+        <span className="max-w-30 truncate hidden sm:inline">{email}</span>
         <IconChevronDown
           className={`w-3.5 h-3.5 text-current/80 transition-transform duration-200 ${
             isOpen ? "rotate-180" : ""
@@ -111,27 +107,6 @@ export function UserAccountMenu({
             <span>Sign Out</span>
           </button>
         </div>
-      )}
-    </div>
-  );
-}
-
-/**
- * User button component that orchestrates user state (skeleton, sign in, or account menu)
- * and controls authentication modal visibility.
- */
-export function UserButton({ className = "" }: { className?: string }) {
-  const { user, isAuthenticated, isLoading, logout } = useUser();
-  const router = useRouter();
-
-  return (
-    <div className={className}>
-      {isLoading ? (
-        <AuthSkeleton />
-      ) : isAuthenticated && user ? (
-        <UserAccountMenu email={user.email} onLogout={logout} />
-      ) : (
-        <SignInButton onClick={() => router.push('/login')} />
       )}
     </div>
   );

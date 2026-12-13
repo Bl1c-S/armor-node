@@ -47,7 +47,7 @@ export function getStoredTheme(): ThemeMode {
       return fromStorage;
     }
   } catch {
-    // Ignore storage/cookie access errors
+    console.error("Error accessing theme storage");
   }
   return DEFAULT_THEME;
 }

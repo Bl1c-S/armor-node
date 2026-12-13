@@ -26,6 +26,7 @@ export const AUTH_STRINGS = {
   },
   OAUTH: {
     GOOGLE_CONTINUE: "Continue with Google",
+    GOOGLE_SIGNING_IN: "Connecting to Google...",
     GOOGLE_NOT_IMPLEMENTED: "Google Sign-In is not implemented yet.",
     DIVIDER_OR: "or",
   },
@@ -51,6 +52,8 @@ export const AUTH_STRINGS = {
     LOGIN_FAILED: "Login failed. Please check your credentials.",
     REGISTER_FAILED: "Registration failed. Please try again.",
     UNEXPECTED: "An unexpected error occurred. Please try again.",
+    GOOGLE_AUTH_FAILED: "Google authorization failed. Please try again.",
+    GOOGLE_ACCESS_DENIED: "Google sign-in was canceled or access was denied.",
   },
 } as const;
 

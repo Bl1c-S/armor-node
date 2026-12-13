@@ -9,7 +9,11 @@ public static class ConfigureExtensions
     {
         public void ConfigureDevelopment()
         {
-            if (!app.Environment.IsDevelopment()) return;
+            var isSwaggerEnabled = app.Environment.IsDevelopment()
+                || app.Configuration.GetValue<bool>("EnableSwagger")
+                || string.Equals(Environment.GetEnvironmentVariable("ENABLE_SWAGGER"), "true", StringComparison.OrdinalIgnoreCase);
+
+            if (!isSwaggerEnabled) return;
 
             app.MapOpenApi();
             app.UseSwaggerUI(options =>
@@ -31,7 +35,11 @@ public static class ConfigureExtensions
             if (addressFeature == null || addressFeature.Addresses.Count == 0) return;
             
             var address = addressFeature.Addresses.First().LocalHostReplace();
-            PrintHelloLog(address);
+            var isSwaggerEnabled = app.Environment.IsDevelopment()
+                || app.Configuration.GetValue<bool>("EnableSwagger")
+                || string.Equals(Environment.GetEnvironmentVariable("ENABLE_SWAGGER"), "true", StringComparison.OrdinalIgnoreCase);
+
+            PrintHelloLog(address, isSwaggerEnabled);
         }
 
         private IServerAddressesFeature? GetAddressFeature()
@@ -48,7 +56,7 @@ public static class ConfigureExtensions
             .Replace("0.0.0.0", "localhost");
     }
 
-    private static void PrintHelloLog(string address)
+    private static void PrintHelloLog(string address, bool isSwaggerEnabled)
     {
         Console.WriteLine();
         Console.ForegroundColor = ConsoleColor.Green;
@@ -56,7 +64,10 @@ public static class ConfigureExtensions
         Console.ResetColor();
 
         Console.WriteLine($"  🌐 ArmorNode API: {address}");
-        Console.WriteLine($"  📚 Swagger UI:    {address}/swagger/index.html");
+        if (isSwaggerEnabled)
+        {
+            Console.WriteLine($"  📚 Swagger UI:    {address}/swagger/index.html");
+        }
         Console.WriteLine();
     }
 }

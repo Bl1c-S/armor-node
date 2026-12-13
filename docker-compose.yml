@@ -24,7 +24,8 @@ services:
     ports:
       - "8080:8080"
     environment:
-      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT:-Development}
+      - ENABLE_SWAGGER=${ENABLE_SWAGGER:-true}
       - Connection__PSQL=Host=psql;Port=5432;Database=${POSTGRES_DB:-armor-db};Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD:-yourpassword};
       - Auth__GoogleClientId=${GOOGLE_CLIENT_ID:-id.apps.googleusercontent.com}
       - Auth__GoogleClientSecret=${GOOGLE_CLIENT_SECRET:-}
